@@ -74,7 +74,7 @@ API layer responsible for handling HTTP requests and responses.
 * Authentication setup
 
 
-## 🔐 Security
+## 🔐 Engineering Decisions
 
 AuthForge follows modern authentication and security practices.
 
@@ -160,7 +160,7 @@ dotnet test Backend/Tests/AuthForge.Tests/AuthForge.Tests.csproj
 ```
 
 
-## 🐳 Running with Docker
+### 🐳 Running with Docker
 
 `docker-compose` runs the API together with a local PostgreSQL instance — no manually installed or started Postgres required.
 
@@ -179,7 +179,7 @@ docker build -t authforge-api .
 ```
 
 
-## ☁️ Deploying to Render
+### ☁️ Deploying to Render
 
 Render only supports PostgreSQL, which is why the database layer targets it. The included `render.yaml` blueprint provisions both the web service (built from the `Dockerfile`) and a managed Postgres database, and wires the connection string between them automatically.
 
@@ -191,7 +191,9 @@ Render only supports PostgreSQL, which is why the database layer targets it. The
 To deploy without the blueprint (manually creating the service in the dashboard instead), set the runtime to **Docker** and configure these environment variables yourself: `ConnectionStrings__DefaultConnection` (from your Render Postgres instance — the `postgres://...` URI it gives you is accepted as-is), `JwtSettings__SecretKey`, `JwtSettings__Issuer`, `JwtSettings__Audience`, `JwtSettings__ExpirationInMinutes`, `CryptoSettings__Pepper`.
 
 
-## 📚 API Endpoints
+## 📚 Documentation
+
+### API Endpoints
 
 | Method | Endpoint                                                | Description                                                   |
 | ------ | -------------------------------------------------------- | -------------------------------------------------------------- |
@@ -208,7 +210,7 @@ To deploy without the blueprint (manually creating the service in the dashboard 
 | POST   | `/api/v1/users/login`                                    | Authenticate an end user against an application (SSO)          |
 
 
-## 📖 API Documentation
+### 📖 Interactive API Documentation
 
 Once the application is running, Swagger UI will be available at:
 
